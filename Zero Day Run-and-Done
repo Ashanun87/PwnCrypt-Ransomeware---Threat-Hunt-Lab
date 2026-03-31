@@ -1,0 +1,41 @@
+# PwnCrypt Ransomware — Threat Hunt Lab
+
+## Overview
+A structured threat hunt exercise simulating a zero-day ransomware 
+outbreak using the PwnCrypt payload in a Microsoft Defender for 
+Endpoint (MDE) cyber range environment.
+
+This project documents a full 5-step hunt methodology using KQL 
+queries across DeviceProcessEvents, DeviceFileEvents, and DeviceEvents, 
+culminating in a confirmed Defender detection and blocked encryption event.
+
+> ⚠️ This is a controlled lab simulation using Josh Madakor's 
+> Log(N) Pacific cyber range. All activity was performed on an 
+> isolated VM (asa-hunt-lab). No real systems were affected.
+
+## Tools Used
+- Microsoft Defender for Endpoint (MDE)
+- Microsoft Sentinel / Advanced Hunting
+- KQL (Kusto Query Language)
+
+## Hunt Result
+**Threat Detected — Encryption Blocked by Microsoft Defender AV**
+No files were encrypted. Defender intervened at the impact phase (T1486).
+
+## MITRE ATT&CK Coverage
+| TTP | Technique | Result |
+|-----|-----------|--------|
+| T1059.001 | PowerShell | Observed |
+| T1059.003 | Windows Command Shell | Observed |
+| T1562.001 | Impair Defenses | Observed |
+| T1105 | Ingress Tool Transfer | Attempted |
+| T1486 | Data Encrypted for Impact | **Blocked** |
+| T1005 | Data from Local System | **Blocked** |
+
+## How to Use the Queries
+Each `.kql` file in `/queries` is numbered in investigation order.
+Run them sequentially in MDE Advanced Hunting against your own 
+lab device. Replace `"asa-hunt-lab"` with your device name.
+
+## Author
+Andrea Allen | [LinkedIn](https://linkedin.com/in/andrea-allen-herringb25a1a20/)
